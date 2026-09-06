@@ -1,0 +1,271 @@
+:root {
+    --primary: #2c5f6f;
+    --primary-dark: #1e454f;
+    --accent: #d98e04;
+    --sidebar-bg: #16333b;
+    --sidebar-link: #b7c9cd;
+    --page-bg: #f4f6f7;
+    --body-color: #2b2b2b;
+    --card-border-tint: rgba(0,0,0,0.08);
+    --cover-border: #e0e0e0;
+    --footer-color: #8a9296;
+}
+
+/* Dark palette — driven by Bootstrap 5.3's own data-bs-theme switch so every
+   Bootstrap component (cards, tables, dropdowns, forms) re-themes for free;
+   these overrides only cover our own custom classes. */
+[data-bs-theme="dark"] {
+    --page-bg: #12181b;
+    --body-color: #d7dde0;
+    --card-border-tint: rgba(255,255,255,0.08);
+    --cover-border: #3a4247;
+    --footer-color: #6c767b;
+    --sidebar-bg: #0c1e23;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--page-bg);
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    color: var(--body-color);
+}
+
+.theme-toggle {
+    border: none;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+}
+
+.theme-toggle:hover {
+    background: rgba(255,255,255,0.28);
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .auth-wrapper {
+    background: linear-gradient(135deg, #0c1e23, #16333b);
+}
+
+[data-bs-theme="dark"] .auth-card {
+    background: #182226;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+[data-bs-theme="dark"] .card-header {
+    background: var(--bs-card-bg);
+    border-bottom-color: var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .book-cover,
+[data-bs-theme="dark"] .book-cover-lg {
+    border-color: var(--cover-border);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+    background: var(--primary);
+    padding: 0.6rem 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.topbar .navbar-brand {
+    color: #fff !important;
+    font-size: 1.15rem;
+}
+
+.notif-dropdown {
+    width: 320px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+/* ---------- Layout ---------- */
+.app-wrapper {
+    display: flex;
+    min-height: calc(100vh - 58px);
+}
+
+.sidebar {
+    width: 240px;
+    background: var(--sidebar-bg);
+    flex-shrink: 0;
+    padding: 1rem 0;
+}
+
+.sidebar .nav-link {
+    color: var(--sidebar-link);
+    padding: 0.65rem 1.25rem;
+    font-size: 0.93rem;
+    border-left: 3px solid transparent;
+}
+
+.sidebar .nav-link i {
+    width: 20px;
+    margin-right: 8px;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+}
+
+.sidebar .nav-link.active {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border-left-color: var(--accent);
+    font-weight: 600;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 1.75rem;
+    min-width: 0;
+}
+
+@media (max-width: 991px) {
+    .sidebar {
+        position: fixed;
+        top: 58px;
+        left: -240px;
+        height: calc(100vh - 58px);
+        z-index: 1030;
+        transition: left 0.2s ease;
+        overflow-y: auto;
+    }
+    .sidebar.show {
+        left: 0;
+    }
+}
+
+/* ---------- Cards / widgets ---------- */
+.stat-card {
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.stat-card .stat-value {
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.stat-card.bg-books { background: linear-gradient(135deg, #2c5f6f, #1e454f); }
+.stat-card.bg-members { background: linear-gradient(135deg, #3d7a63, #295645); }
+.stat-card.bg-issued { background: linear-gradient(135deg, #b06a12, #8a5209); }
+.stat-card.bg-overdue { background: linear-gradient(135deg, #a3313a, #7a2129); }
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid #eef0f1;
+    font-weight: 600;
+}
+
+/* ---------- Book cover thumbnails ---------- */
+.book-cover {
+    width: 46px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+}
+
+.book-cover-lg {
+    width: 100%;
+    max-width: 220px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+/* ---------- Star ratings ---------- */
+.star-rating i {
+    color: #d98e04;
+    font-size: 0.85rem;
+}
+
+/* ---------- Catalog grid (member portal) ---------- */
+.catalog-card {
+    height: 100%;
+    transition: transform 0.15s ease;
+}
+
+.catalog-card:hover {
+    transform: translateY(-3px);
+}
+
+/* ---------- Auth pages ---------- */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    padding: 2rem 1rem;
+}
+
+.auth-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.auth-card .brand {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.auth-card .brand i {
+    font-size: 2.2rem;
+    color: var(--primary);
+}
+
+/* ---------- Misc ---------- */
+.table thead th {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #667;
+    border-bottom-width: 1px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+footer.app-footer {
+    text-align: center;
+    padding: 1rem;
+    color: var(--footer-color);
+    font-size: 0.85rem;
+}
+
+@media print {
+    .topbar, .sidebar, .no-print { display: none !important; }
+    .main-content { padding: 0; }
+}
